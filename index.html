@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Espace personnel de Jade : cours, tâches, documents, notes et liens utiles, entièrement local." />
+<meta name="theme-color" content="#7c9eff" />
+<title>Jade — Espace</title>
+<link rel="preconnect" href="https://unpkg.com" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-mark"><i data-lucide="graduation-cap"></i></div>
+        <span class="brand-name">MA STUDY</span>
+      </div>
+      <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Réduire le menu">
+        <i data-lucide="panel-left-close"></i>
+      </button>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-indicator" id="navIndicator"></div>
+      <a href="#" class="nav-item active" data-page="accueil">
+        <i data-lucide="home"></i>
+        <span>Accueil</span>
+      </a>
+      <a href="#" class="nav-item" data-page="cours">
+        <i data-lucide="book-open"></i>
+        <span>Mes cours</span>
+      </a>
+      <a href="#" class="nav-item" data-page="taches">
+        <i data-lucide="check-square"></i>
+        <span>Mes tâches</span>
+      </a>
+      <a href="#" class="nav-item" data-page="calendrier">
+        <i data-lucide="calendar"></i>
+        <span>Calendrier</span>
+      </a>
+      <a href="#" class="nav-item" data-page="documents">
+        <i data-lucide="folder"></i>
+        <span>Documents</span>
+      </a>
+      <a href="#" class="nav-item" data-page="notes">
+        <i data-lucide="pen-line"></i>
+        <span>Bloc-notes</span>
+      </a>
+      <a href="#" class="nav-item" data-page="liens">
+        <i data-lucide="link-2"></i>
+        <span>Liens utiles</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="#" class="nav-item" data-page="parametres">
+        <i data-lucide="settings"></i>
+        <span>Paramètres</span>
+      </a>
+      <div class="user-card">
+        <div class="avatar">
+          <img id="sidebarAvatarImg" alt="Photo de profil de Jade" />
+          <div class="avatar-fallback">J</div>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Jade</span>
+          <span class="user-role">Espace personnel</span>
+        </div>
+        <i data-lucide="chevron-right" class="user-chevron"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Topbar (mobile) -->
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Ouvrir le menu">
+        <i data-lucide="menu"></i>
+      </button>
+      <span class="topbar-title">Accueil</span>
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Changer de thème">
+        <i data-lucide="moon"></i>
+      </button>
+    </header>
+
+    <!-- Page: Accueil -->
+    <section class="page active" id="page-accueil">
+
+      <div class="page-header">
+        <div>
+          <p class="eyebrow" id="dateLabel">Chargement…</p>
+          <h1 class="greeting">Bonjour Jade <span class="wave">👋</span></h1>
+        </div>
+        <button class="icon-btn theme-toggle-desktop" id="themeToggleDesktop" aria-label="Changer de thème">
+          <i data-lucide="moon"></i>
+        </button>
+      </div>
+
+      <!-- Grande carte centrale : horloge -->
+      <div class="hero-card fade-up">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+          <span class="hero-label"><i data-lucide="clock-4"></i> Il est actuellement</span>
+          <div class="clock" id="clock">--:--:--</div>
+          <span class="hero-sub" id="fullDate">—</span>
+        </div>
+      </div>
+
+      <!-- 4 cartes -->
+      <div class="grid-cards">
+
+        <a href="#" class="card fade-up d1">
+          <div class="card-icon icon-blue"><i data-lucide="book-open"></i></div>
+          <h3>Mes cours</h3>
+          <p>Retrouve tes matières et ton emploi du temps.</p>
+          <span class="card-arrow"><i data-lucide="arrow-right"></i></span>
+        </a>
+
+        <a href="#" class="card fade-up d2">
+          <div class="card-icon icon-pink"><i data-lucide="check-square"></i></div>
+          <h3>Mes tâches</h3>
+          <p>Organise ce qu'il reste à faire aujourd'hui.</p>
+          <span class="card-arrow"><i data-lucide="arrow-right"></i></span>
+        </a>
+
+        <a href="#" class="card fade-up d3">
+          <div class="card-icon icon-green"><i data-lucide="calendar"></i></div>
+          <h3>Calendrier</h3>
+          <p>Vue d'ensemble de ta semaine.</p>
+          <span class="card-arrow"><i data-lucide="arrow-right"></i></span>
+        </a>
+
+        <a href="#" class="card fade-up d4">
+          <div class="card-icon icon-purple"><i data-lucide="folder"></i></div>
+          <h3>Documents</h3>
+          <p>Tous tes fichiers importants, au même endroit.</p>
+          <span class="card-arrow"><i data-lucide="arrow-right"></i></span>
+        </a>
+
+      </div>
+
+      <!-- Bas de page : citation + météo -->
+      <div class="bottom-row">
+
+        <div class="quote-card fade-up">
+          <i data-lucide="quote" class="quote-icon"></i>
+          <p class="quote-text" id="quoteText">« La discipline est le pont entre les objectifs et les résultats. »</p>
+          <span class="quote-author" id="quoteAuthor">— Jim Rohn</span>
+        </div>
+
+        <div class="weather-card fade-up">
+          <div class="weather-top">
+            <span class="weather-city">Lunéville</span>
+            <i data-lucide="cloud-sun" class="weather-icon"></i>
+          </div>
+          <div class="weather-temp">21°C</div>
+          <span class="weather-desc">Éclaircies · ressenti 20°C</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         Page: Liens utiles — gestionnaire de liens 100% dynamique
+         Tout est piloté par LINKS_STATE (localStorage), rien n'est en dur.
+         Voir script.js, section "LIENS UTILES" pour toute la logique.
+    ==================================================================== -->
+    <section class="page" id="page-liens">
+
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Espace</p>
+          <h1 class="greeting">Liens utiles</h1>
+        </div>
+        <button class="upload-btn" id="newLinkBtn">
+          <i data-lucide="plus"></i> Nouveau lien
+        </button>
+      </div>
+
+      <!-- Barre d'outils : recherche + vue grille/liste -->
+      <div class="doc-toolbar fade-up">
+        <div class="search-bar doc-search">
+          <i data-lucide="search"></i>
+          <input type="text" id="linkSearch" placeholder="Rechercher un lien…" autocomplete="off" />
+        </div>
+        <div class="view-switch" id="viewSwitch" role="group" aria-label="Mode d'affichage">
+          <button class="view-btn active" data-view="grid" aria-label="Vue en grille"><i data-lucide="layout-grid"></i></button>
+          <button class="view-btn" data-view="list" aria-label="Vue en liste"><i data-lucide="list"></i></button>
+        </div>
+      </div>
+
+      <!-- Onglets de catégories (glisser-déposer pour réordonner) -->
+      <div class="link-categories" id="linkCategoryTabs"></div>
+
+      <!-- Favoris -->
+      <div class="favorites-block" id="favoritesBlock" hidden>
+        <h2 class="section-title"><i data-lucide="star"></i> Favoris</h2>
+        <div class="grid-links" id="favoritesGrid"></div>
+      </div>
+
+      <!-- Liens de la catégorie sélectionnée -->
+      <h2 class="section-title" id="categorySectionTitle">Tous les liens</h2>
+      <div class="grid-links" id="linksGrid"></div>
+
+      <div class="empty-state" id="linksEmpty" hidden>
+        <i data-lucide="search-x"></i>
+        <p>Aucun lien ici pour l'instant.</p>
+      </div>
+
+    </section>
+
+    <!-- ===================== Modale : ajouter / modifier un lien ===================== -->
+    <div class="modal-overlay" id="linkModalOverlay">
+      <div class="modal modal-lg">
+        <div class="modal-header">
+          <h2 id="linkModalTitle">Nouveau lien</h2>
+          <button class="icon-btn" id="closeLinkModal" aria-label="Fermer"><i data-lucide="x"></i></button>
+        </div>
+
+        <div class="modal-body">
+
+          <label class="field-label" for="linkNameInput">Nom du lien</label>
+          <input type="text" id="linkNameInput" class="field-input" placeholder="Ex : Pronote" />
+
+          <label class="field-label" for="linkUrlInput">URL</label>
+          <input type="url" id="linkUrlInput" class="field-input" placeholder="https://…" />
+
+          <label class="field-label" for="linkDescInput">Description</label>
+          <input type="text" id="linkDescInput" class="field-input" placeholder="Ex : Notes, absences, bulletins…" />
+
+          <label class="field-label">Icône</label>
+          <div class="icon-picker-row">
+            <div class="icon-preview" id="iconPreview"><i data-lucide="link-2"></i></div>
+            <input type="text" id="linkIconInput" class="field-input" placeholder="Nom d'icône Lucide (ex : book-open)" />
+          </div>
+          <div class="icon-suggestions" id="iconSuggestions"></div>
+
+          <label class="field-label">Couleur de la carte</label>
+          <div class="color-swatches" id="linkColorSwatches">
+            <button type="button" class="color-dot active" style="--dot: #7c9eff" data-color="blue" aria-label="Bleu"></button>
+            <button type="button" class="color-dot" style="--dot: #ff9fb2" data-color="pink" aria-label="Rose"></button>
+            <button type="button" class="color-dot" style="--dot: #7fd9b0" data-color="green" aria-label="Vert"></button>
+            <button type="button" class="color-dot" style="--dot: #c3a6ff" data-color="purple" aria-label="Violet"></button>
+            <button type="button" class="color-dot" style="--dot: #ffb15c" data-color="orange" aria-label="Orange"></button>
+            <button type="button" class="color-dot" style="--dot: #63c9c9" data-color="teal" aria-label="Turquoise"></button>
+            <button type="button" class="color-dot" style="--dot: #f0cf5a" data-color="yellow" aria-label="Jaune"></button>
+            <button type="button" class="color-dot" style="--dot: #ff8a8a" data-color="red" aria-label="Rouge"></button>
+          </div>
+
+          <label class="field-label" for="linkCategorySelect">Catégorie</label>
+          <div class="category-select-row">
+            <select id="linkCategorySelect" class="field-input"></select>
+            <button type="button" class="modal-btn ghost small" id="newCategoryFromModal"><i data-lucide="plus"></i> Catégorie</button>
+          </div>
+
+          <label class="field-label">Ouvrir dans un nouvel onglet</label>
+          <div class="pill-group">
+            <button type="button" class="setting-pill active" data-newtab="oui">Oui</button>
+            <button type="button" class="setting-pill" data-newtab="non">Non</button>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button class="modal-btn ghost" id="cancelLinkModal">Annuler</button>
+          <button class="modal-btn primary" id="saveLinkBtn">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Modale : ajouter / renommer une catégorie ===================== -->
+    <div class="modal-overlay" id="categoryModalOverlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="categoryModalTitle">Nouvelle catégorie</h2>
+          <button class="icon-btn" id="closeCategoryModal" aria-label="Fermer"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+          <label class="field-label" for="categoryNameInput">Nom de la catégorie</label>
+          <input type="text" id="categoryNameInput" class="field-input" placeholder="Ex : BTS, École, Travail…" />
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn ghost" id="cancelCategoryModal">Annuler</button>
+          <button class="modal-btn primary" id="saveCategoryBtn">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Menu contextuel (⋮) d'une carte de lien ===================== -->
+    <div class="context-menu" id="linkContextMenu">
+      <button class="context-item" data-action="edit"><i data-lucide="pencil"></i> Modifier</button>
+      <button class="context-item" data-action="color"><i data-lucide="palette"></i> Changer la couleur</button>
+      <button class="context-item" data-action="icon"><i data-lucide="shapes"></i> Changer l'icône</button>
+      <button class="context-item danger" data-action="delete"><i data-lucide="trash-2"></i> Supprimer</button>
+    </div>
+
+    <!-- Panneau rapide couleur (ouvert depuis le menu ⋮) -->
+    <div class="quick-color-panel" id="quickColorPanel">
+      <button type="button" class="color-dot" style="--dot: #7c9eff" data-color="blue"></button>
+      <button type="button" class="color-dot" style="--dot: #ff9fb2" data-color="pink"></button>
+      <button type="button" class="color-dot" style="--dot: #7fd9b0" data-color="green"></button>
+      <button type="button" class="color-dot" style="--dot: #c3a6ff" data-color="purple"></button>
+      <button type="button" class="color-dot" style="--dot: #ffb15c" data-color="orange"></button>
+      <button type="button" class="color-dot" style="--dot: #63c9c9" data-color="teal"></button>
+      <button type="button" class="color-dot" style="--dot: #f0cf5a" data-color="yellow"></button>
+      <button type="button" class="color-dot" style="--dot: #ff8a8a" data-color="red"></button>
+    </div>
+
+    <!-- Panneau rapide icône (ouvert depuis le menu ⋮) -->
+    <div class="quick-icon-panel" id="quickIconPanel"></div>
+
+    <!-- Page: Mes cours (grille des matières) -->
+    <section class="page" id="page-cours">
+
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Espace</p>
+          <h1 class="greeting">Mes cours</h1>
+        </div>
+      </div>
+
+      <div class="grid-subjects" id="subjectsGrid"></div>
+
+    </section>
+
+    <!-- Page: détail d'une matière -->
+    <section class="page" id="page-matiere">
+
+      <button class="back-btn fade-up" id="backToSubjects">
+        <i data-lucide="arrow-left"></i> Mes cours
+      </button>
+
+      <div class="subject-header fade-up" id="subjectHeader">
+        <div class="subject-header-icon" id="subjectHeaderIcon"><i data-lucide="book-open"></i></div>
+        <div>
+          <h1 class="greeting" id="subjectHeaderName">Matière</h1>
+          <p class="subject-header-sub" id="subjectHeaderCount">0 document</p>
+        </div>
+      </div>
+
+      <div class="category-tabs fade-up" id="categoryTabs">
+        <button class="cat-tab active" data-cat="pdf"><i data-lucide="file-text"></i> PDF</button>
+        <button class="cat-tab" data-cat="ppt"><i data-lucide="presentation"></i> PowerPoint</button>
+        <button class="cat-tab" data-cat="word"><i data-lucide="file-type"></i> Word</button>
+        <button class="cat-tab" data-cat="image"><i data-lucide="image"></i> Images</button>
+        <button class="cat-tab" data-cat="lien"><i data-lucide="link-2"></i> Liens</button>
+        <button class="cat-tab" data-cat="note"><i data-lucide="notebook-pen"></i> Notes</button>
+      </div>
+
+      <div class="category-content fade-up" id="categoryContent">
+        <div class="empty-state">
+          <i data-lucide="inbox"></i>
+          <p>Aucun élément pour l'instant dans cette catégorie.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Page: Documents -->
+    <section class="page" id="page-documents">
+
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Espace</p>
+          <h1 class="greeting">Documents</h1>
+        </div>
+        <button class="upload-btn fade-up" id="uploadBtn">
+          <i data-lucide="upload"></i> Ajouter un fichier
+        </button>
+      </div>
+
+      <input type="file" id="fileInput" multiple hidden />
+
+      <div class="doc-toolbar fade-up">
+        <div class="search-bar doc-search">
+          <i data-lucide="search"></i>
+          <input type="text" id="docSearch" placeholder="Rechercher un document…" autocomplete="off" />
+        </div>
+        <div class="sort-select">
+          <i data-lucide="arrow-up-down"></i>
+          <select id="docSort">
+            <option value="recent">Plus récents</option>
+            <option value="name">Nom (A-Z)</option>
+            <option value="size">Taille</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="doc-categories" id="docCategories">
+        <button class="doc-cat active" data-cat="tous"><i data-lucide="layout-grid"></i> Tous</button>
+        <button class="doc-cat" data-cat="cours"><i data-lucide="graduation-cap"></i> Cours</button>
+        <button class="doc-cat" data-cat="pdf"><i data-lucide="file-text"></i> PDF</button>
+        <button class="doc-cat" data-cat="word"><i data-lucide="file-type"></i> Word</button>
+        <button class="doc-cat" data-cat="ppt"><i data-lucide="presentation"></i> PowerPoint</button>
+        <button class="doc-cat" data-cat="image"><i data-lucide="image"></i> Images</button>
+        <button class="doc-cat" data-cat="autre"><i data-lucide="file-question"></i> Autres</button>
+      </div>
+
+      <div class="grid-docs" id="docsGrid"></div>
+
+      <div class="empty-state" id="docsEmpty" hidden>
+        <i data-lucide="folder-open"></i>
+        <p>Aucun document ici pour l'instant. Ajoute ton premier fichier !</p>
+      </div>
+
+    </section>
+
+    <!-- Page: Bloc-notes -->
+    <section class="page" id="page-notes">
+
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Espace</p>
+          <h1 class="greeting">Bloc-notes</h1>
+        </div>
+        <span class="save-status fade-up" id="saveStatus">
+          <i data-lucide="check"></i> Enregistré
+        </span>
+      </div>
+
+      <div class="editor-card fade-up">
+
+        <div class="editor-toolbar">
+          <button class="editor-btn" data-cmd="bold" aria-label="Gras"><i data-lucide="bold"></i></button>
+          <button class="editor-btn" data-cmd="italic" aria-label="Italique"><i data-lucide="italic"></i></button>
+          <button class="editor-btn" data-cmd="underline" aria-label="Souligné"><i data-lucide="underline"></i></button>
+
+          <span class="editor-sep"></span>
+
+          <button class="editor-btn" data-block="h1" aria-label="Titre 1"><i data-lucide="heading-1"></i></button>
+          <button class="editor-btn" data-block="h2" aria-label="Titre 2"><i data-lucide="heading-2"></i></button>
+          <button class="editor-btn" data-block="p" aria-label="Texte normal"><i data-lucide="pilcrow"></i></button>
+
+          <span class="editor-sep"></span>
+
+          <button class="editor-btn" data-cmd="insertUnorderedList" aria-label="Liste à puces"><i data-lucide="list"></i></button>
+          <button class="editor-btn" data-cmd="insertOrderedList" aria-label="Liste numérotée"><i data-lucide="list-ordered"></i></button>
+
+          <span class="editor-sep"></span>
+
+          <div class="color-swatches" id="colorSwatches">
+            <button class="color-dot" style="--dot: #1c1c1e" data-color="#1c1c1e" aria-label="Noir"></button>
+            <button class="color-dot" style="--dot: #7c9eff" data-color="#7c9eff" aria-label="Bleu"></button>
+            <button class="color-dot" style="--dot: #ff9fb2" data-color="#ff9fb2" aria-label="Rose"></button>
+            <button class="color-dot" style="--dot: #7fd9b0" data-color="#7fd9b0" aria-label="Vert"></button>
+            <button class="color-dot" style="--dot: #ffb15c" data-color="#ffb15c" aria-label="Orange"></button>
+            <button class="color-dot" style="--dot: #c3a6ff" data-color="#c3a6ff" aria-label="Violet"></button>
+          </div>
+        </div>
+
+        <div class="editor-area" id="editorArea" contenteditable="true" data-placeholder="Écris librement… tout est sauvegardé automatiquement."></div>
+
+      </div>
+
+    </section>
+
+    <!-- Page: Mes tâches -->
+    <section class="page" id="page-taches">
+
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Espace</p>
+          <h1 class="greeting">Mes tâches</h1>
+        </div>
+        <button class="upload-btn" id="newTaskBtn">
+          <i data-lucide="plus"></i> Nouvelle tâche
+        </button>
+      </div>
+
+      <div class="progress-card fade-up">
+        <div class="progress-top">
+          <span class="progress-label" id="progressLabel">0 / 0 tâches terminées</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="tasks-list" id="tasksList"></div>
+
+      <div class="empty-state" id="tasksEmpty" hidden>
+        <i data-lucide="clipboard-check"></i>
+        <p>Aucune tâche pour l'instant. Ajoute la première !</p>
+      </div>
+
+    </section>
+
+    <!-- Page: Paramètres -->
+    <section class="page" id="page-parametres">
+
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Espace</p>
+          <h1 class="greeting">Paramètres</h1>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+
+        <!-- Profil -->
+        <div class="settings-card fade-up">
+          <h3><i data-lucide="user"></i> Profil</h3>
+          <p class="settings-desc">Ton nom et ta photo, visibles dans toute l'application.</p>
+
+          <div class="profile-row">
+            <div class="settings-avatar" id="settingsAvatarWrap">
+              <img id="settingsAvatarImg" alt="Photo de profil" />
+              <div class="avatar-fallback" id="settingsAvatarFallback">J</div>
+              <div class="avatar-edit"><i data-lucide="camera"></i></div>
+            </div>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+
+            <div class="profile-name-field">
+              <label class="field-label" for="nameInput">Nom affiché</label>
+              <input type="text" id="nameInput" class="field-input" placeholder="Ton prénom" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Couleur principale -->
+        <div class="settings-card fade-up">
+          <h3><i data-lucide="palette"></i> Couleur principale</h3>
+          <p class="settings-desc">La couleur d'accent utilisée pour les boutons et les éléments actifs.</p>
+
+          <div class="accent-swatches" id="accentSwatches">
+            <button class="accent-dot" style="--dot:#7c9eff" data-accent="#7c9eff" aria-label="Bleu"></button>
+            <button class="accent-dot" style="--dot:#ff9fb2" data-accent="#ff9fb2" aria-label="Rose"></button>
+            <button class="accent-dot" style="--dot:#7fd9b0" data-accent="#7fd9b0" aria-label="Vert"></button>
+            <button class="accent-dot" style="--dot:#c3a6ff" data-accent="#c3a6ff" aria-label="Violet"></button>
+            <button class="accent-dot" style="--dot:#ffb15c" data-accent="#ffb15c" aria-label="Orange"></button>
+            <button class="accent-dot" style="--dot:#63c9c9" data-accent="#63c9c9" aria-label="Turquoise"></button>
+            <label class="accent-custom">
+              <input type="color" id="accentCustomInput" />
+              <i data-lucide="plus"></i>
+            </label>
+          </div>
+        </div>
+
+        <!-- Apparence -->
+        <div class="settings-card fade-up">
+          <h3><i data-lucide="sun-moon"></i> Apparence</h3>
+          <p class="settings-desc">Choisis le thème qui te convient le mieux.</p>
+
+          <div class="pill-group" id="themePills">
+            <button class="setting-pill active" data-theme="light"><i data-lucide="sun"></i> Clair</button>
+            <button class="setting-pill" data-theme="dark"><i data-lucide="moon"></i> Sombre</button>
+          </div>
+        </div>
+
+        <!-- Taille du texte -->
+        <div class="settings-card fade-up">
+          <h3><i data-lucide="type"></i> Taille du texte</h3>
+          <p class="settings-desc">Ajuste le confort de lecture sur toute l'application.</p>
+
+          <div class="pill-group" id="fontSizePills">
+            <button class="setting-pill" data-size="small">Petit</button>
+            <button class="setting-pill active" data-size="medium">Moyen</button>
+            <button class="setting-pill" data-size="large">Grand</button>
+          </div>
+        </div>
+
+        <!-- Animations -->
+        <div class="settings-card fade-up">
+          <h3><i data-lucide="sparkles"></i> Animations</h3>
+          <p class="settings-desc">Désactive les animations si tu préfères une interface plus statique.</p>
+
+          <label class="toggle-switch">
+            <input type="checkbox" id="animationsToggle" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label" id="animationsToggleLabel">Activées</span>
+          </label>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- Modale : ajout / édition de tâche -->
+<div class="modal-overlay" id="taskModalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="taskModalTitle">Nouvelle tâche</h2>
+      <button class="icon-btn" id="closeTaskModal" aria-label="Fermer"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <label class="field-label" for="taskTitleInput">Titre</label>
+      <input type="text" id="taskTitleInput" class="field-input" placeholder="Ex : Réviser le chapitre 3" />
+
+      <label class="field-label">Priorité</label>
+      <div class="priority-pills" id="priorityPills">
+        <button type="button" class="priority-pill priority-basse" data-priority="basse">Basse</button>
+        <button type="button" class="priority-pill priority-moyenne active" data-priority="moyenne">Moyenne</button>
+        <button type="button" class="priority-pill priority-haute" data-priority="haute">Haute</button>
+      </div>
+
+      <label class="field-label" for="taskDateInput">Date limite</label>
+      <input type="date" id="taskDateInput" class="field-input" />
+    </div>
+
+    <div class="modal-footer">
+      <button class="modal-btn ghost" id="cancelTaskModal">Annuler</button>
+      <button class="modal-btn primary" id="saveTaskBtn">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

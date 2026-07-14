@@ -9,6 +9,14 @@
 <link rel="preconnect" href="https://unpkg.com" />
 <link rel="stylesheet" href="style.css" />
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js" defer></script>
+<script>
+  // Filet de sécurité : si script.js ne se charge pas (fichier manquant,
+  // pas de connexion pour les icônes, etc.), la page se révèle quand
+  // même après 2s au lieu de rester noire indéfiniment.
+  setTimeout(function () {
+    document.documentElement.classList.add("app-ready");
+  }, 2000);
+</script>
 </head>
 <body>
 

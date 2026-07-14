@@ -3,19 +3,29 @@
 =================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  lucide.createIcons();
+  // try/finally : si une étape échoue (ex. pas d'accès réseau pour les
+  // icônes Lucide), la page se révèle quand même au lieu de rester
+  // invisible indéfiniment.
+  try {
+    lucide.createIcons();
 
-  applyStoredSettings();
-  initTheme();
-  initSidebar();
-  initClock();
-  initQuote();
-  initLinks();
-  initSubjects();
-  initDocuments();
-  initNotepad();
-  initTasks();
-  initSettings();
+    applyStoredSettings();
+    initTheme();
+    initSidebar();
+    initClock();
+    initQuote();
+    initLinks();
+    initSubjects();
+    initDocuments();
+    initNotepad();
+    initTasks();
+    initSettings();
+  } catch (error) {
+    console.error("Erreur pendant l'initialisation de l'application :", error);
+  } finally {
+    // Révèle l'application (voir style.css : "html:not(.app-ready) .app")
+    document.documentElement.classList.add("app-ready");
+  }
 });
 
 /* ---------- Thème clair / sombre ---------- */
